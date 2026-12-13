@@ -607,12 +607,36 @@ nav {
 
 /* â”€â”€ Contact Section â”€â”€ */
 .contact-box {
-  max-width: 640px;
-  margin: 32px auto 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 32px 56px;
   background: var(--surf);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  padding: 36px;
+  padding: 40px 44px;
+}
+
+.contact-text .section-title { margin: 0 0 10px; }
+
+.contact-text p {
+  color: var(--t2);
+  font-size: 1.02rem;
+  max-width: 560px;
+}
+
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 240px;
+}
+
+.contact-actions a { justify-content: center; }
+
+@media (max-width: 768px) {
+  .contact-box { grid-template-columns: 1fr; padding: 28px; }
+  .contact-actions { min-width: 0; }
 }
 
 .form-input {
