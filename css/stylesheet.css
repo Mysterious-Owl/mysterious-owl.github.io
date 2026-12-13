@@ -793,6 +793,15 @@ footer {
   opacity: 1;
 }
 
+/* Key phrases: underline draws in once the phrase is lit */
+.scrub-text .key {
+  background: linear-gradient(90deg, var(--acc), var(--purple)) no-repeat 0 100% / 0% 3px;
+  padding-bottom: 3px;
+  transition: background-size 0.7s var(--ease);
+}
+
+.scrub-text .key.lit { background-size: 100% 3px; }
+
 /* Selected Work: stacking deck */
 .stack {
   display: flex;

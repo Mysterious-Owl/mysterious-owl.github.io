@@ -81,15 +81,33 @@
 
   // ── Quote: words light up with scroll ──
   $$('.scrub-text').forEach(p => {
-    const words = p.textContent.trim().split(/\s+/);
-    p.innerHTML = words.map(w => `<span class="w">${w}</span> `).join('');
-    const spans = $$('.w', p);
-    if (reduce) { spans.forEach(s => s.classList.add('lit')); return; }
+    // Wrap each word in a span, keeping <span class="key"> phrases intact.
+    const wrap = text => text.split(/(\s+)/).filter(Boolean).map(t => {
+      if (/^\s+$/.test(t)) return document.createTextNode(' ');
+      const s = document.createElement('span'); s.className = 'w'; s.textContent = t; return s;
+    });
+    const rebuilt = document.createDocumentFragment();
+    Array.from(p.childNodes).forEach(node => {
+      if (node.nodeType === 3) wrap(node.nodeValue).forEach(n => rebuilt.appendChild(n));
+      else if (node.classList && node.classList.contains('key')) {
+        const key = node.cloneNode(false);
+        wrap(node.textContent).forEach(n => key.appendChild(n));
+        rebuilt.appendChild(key);
+      }
+    });
+    p.replaceChildren(rebuilt);
+    const spans = $$('.w', p), keys = $$('.key', p);
+    const markKeys = () => keys.forEach(k => {
+      const ws = $$('.w', k);
+      k.classList.toggle('lit', ws.length > 0 && ws[ws.length - 1].classList.contains('lit'));
+    });
+    if (reduce) { spans.forEach(s => s.classList.add('lit')); markKeys(); return; }
     onScroll.push(() => {
       const r = p.getBoundingClientRect();
-      const k = clamp((innerHeight * 0.85 - r.top) / (innerHeight * 0.85 - innerHeight * 0.3 + r.height * 0.5), 0, 1);
+      const k = clamp((innerHeight * 0.85 - r.top) / (innerHeight * 0.4), 0, 1);  // fully lit when the quote top reaches 45% of the screen
       const n = Math.round(k * spans.length);
       spans.forEach((s, i) => s.classList.toggle('lit', i < n));
+      markKeys();
     });
   });
 
