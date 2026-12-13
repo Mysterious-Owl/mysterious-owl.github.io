@@ -1,49 +1,84 @@
 /* â”€â”€ Apple-Inspired Design System & Portfolio Stylesheet â”€â”€ */
 
+/* ── Design tokens ──
+   Neutrals are plain greys (no blue tint). One accent colour per palette,
+   with --acc2 used only where a gradient is wanted (hero heading). */
 :root {
-  --bg: #ffffff;
-  --surf: #f5f5f7;
-  --surf2: #e8e8ed;
-  --surf3: #d2d2d7;
-  --border: rgba(0, 0, 0, 0.08);
-  --border-h: rgba(0, 113, 227, 0.30);
-  --t1: #1d1d1f;
-  --t2: #6e6e73;
-  --t3: #aeaeb2;
-  --acc: #0071e3;
-  --acc-l: #0077ed;
-  --acc-bg: rgba(0, 113, 227, 0.06);
-  --acc-bd: rgba(0, 113, 227, 0.18);
-  --purple: #8944ab;
-  --green: #1c8c3c;
-  --amber: #d97706;
-  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  --mono: 'SF Mono', 'JetBrains Mono', 'Fira Code', monospace;
+  --bg: #fafafa;
+  --surf: #ffffff;
+  --surf2: #f4f4f5;
+  --surf3: #e4e4e7;
+  --border: rgba(24, 24, 27, 0.09);
+  --t1: #18181b;
+  --t2: #52525b;
+  --t3: #a1a1aa;
+  --font: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --r: 14px;
   --r-lg: 18px;
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-  --shadow-acc: 0 6px 24px -6px rgba(0, 113, 227, 0.18);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -8px rgba(0, 0, 0, 0.08);
+  --nav-bg: rgba(250, 250, 250, 0.8);
+
+  /* Palette: teal (default) */
+  --acc-rgb: 15, 118, 110;
+  --acc: #0f766e;
+  --acc-l: #0d9488;
+  --acc2: #0369a1;
+  --on-acc: #ffffff;
 }
 
 [data-theme="dark"] {
-  --bg: #0b0c10;
-  --surf: #14161c;
-  --surf2: #1e222b;
-  --surf3: #2d323e;
+  --bg: #09090b;
+  --surf: #131316;
+  --surf2: #1c1c21;
+  --surf3: #2a2a31;
   --border: rgba(255, 255, 255, 0.08);
-  --border-h: rgba(41, 151, 255, 0.40);
-  --t1: #f2f4f8;
-  --t2: #a0a7b5;
-  --t3: #6b7280;
-  --acc: #2997ff;
-  --acc-l: #47a3ff;
-  --acc-bg: rgba(41, 151, 255, 0.10);
-  --acc-bd: rgba(41, 151, 255, 0.25);
-  --purple: #bf5af2;
-  --green: #30d158;
-  --amber: #fbbf24;
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --t1: #f4f4f5;
+  --t2: #a1a1aa;
+  --t3: #71717a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  --nav-bg: rgba(9, 9, 11, 0.8);
+
+  --acc-rgb: 45, 212, 191;
+  --acc: #2dd4bf;
+  --acc-l: #5eead4;
+  --acc2: #38bdf8;
+  --on-acc: #042f2e;
+}
+
+/* Palette: indigo */
+[data-palette="indigo"] {
+  --acc-rgb: 67, 56, 202; --acc: #4338ca; --acc-l: #4f46e5; --acc2: #0891b2; --on-acc: #ffffff;
+}
+[data-palette="indigo"][data-theme="dark"] {
+  --acc-rgb: 129, 140, 248; --acc: #818cf8; --acc-l: #a5b4fc; --acc2: #22d3ee; --on-acc: #0b0b1a;
+}
+
+/* Palette: amber */
+[data-palette="amber"] {
+  --acc-rgb: 180, 83, 9; --acc: #b45309; --acc-l: #c2410c; --acc2: #be123c; --on-acc: #ffffff;
+}
+[data-palette="amber"][data-theme="dark"] {
+  --acc-rgb: 251, 191, 36; --acc: #fbbf24; --acc-l: #fcd34d; --acc2: #fb7185; --on-acc: #1c1204;
+}
+
+/* Palette: blue (the current Apple blue, for comparison) */
+[data-palette="blue"] {
+  --acc-rgb: 0, 113, 227; --acc: #0071e3; --acc-l: #0077ed; --acc2: #8944ab; --on-acc: #ffffff;
+}
+[data-palette="blue"][data-theme="dark"] {
+  --acc-rgb: 41, 151, 255; --acc: #2997ff; --acc-l: #47a3ff; --acc2: #bf5af2; --on-acc: #ffffff;
+}
+
+/* Derived from the palette */
+:root, [data-theme="dark"], [data-palette] {
+  --acc-bg: rgba(var(--acc-rgb), 0.08);
+  --acc-bd: rgba(var(--acc-rgb), 0.22);
+  --border-h: rgba(var(--acc-rgb), 0.38);
+  --hl: rgba(var(--acc-rgb), 0.22);
+  --shadow-acc: 0 6px 20px -8px rgba(var(--acc-rgb), 0.45);
+  --purple: var(--acc2);
 }
 
 *, *::before, *::after {
@@ -75,8 +110,8 @@ body {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(55% 45% at 10% 5%, rgba(0, 113, 227, 0.05), transparent),
-    radial-gradient(40% 38% at 88% 80%, rgba(137, 68, 171, 0.04), transparent);
+    radial-gradient(55% 45% at 10% 5%, rgba(var(--acc-rgb), 0.06), transparent),
+    radial-gradient(40% 38% at 88% 80%, rgba(var(--acc-rgb), 0.03), transparent);
 }
 
 .stripe {
@@ -86,7 +121,7 @@ body {
   right: 0;
   z-index: 100;
   height: 3px;
-  background: linear-gradient(90deg, #2997ff 0%, #bf5af2 50%, #ff375f 100%);
+  background: var(--acc);
 }
 
 /* â”€â”€ Container Layout â”€â”€ */
@@ -101,16 +136,14 @@ nav {
   position: sticky;
   top: 3px;
   z-index: 90;
-  background: rgba(255, 255, 255, 0.82);
+  background: var(--nav-bg);
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
 }
 
-[data-theme="dark"] nav {
-  background: rgba(11, 12, 16, 0.82);
-}
+
 
 .nav-inner {
   display: flex;
@@ -251,7 +284,7 @@ nav {
   align-items: center;
   gap: 8px;
   background: var(--acc);
-  color: #ffffff;
+  color: var(--on-acc);
   font-weight: 600;
   font-size: 0.9rem;
   padding: 10px 22px;
@@ -556,7 +589,7 @@ nav {
 
 /* â”€â”€ Visual Guides Showcase Section â”€â”€ */
 .vg-banner {
-  background: linear-gradient(135deg, var(--acc-bg), rgba(137, 68, 171, 0.08));
+  background: linear-gradient(135deg, var(--acc-bg), transparent 70%), var(--surf);
   border: 1px solid var(--acc-bd);
   border-radius: var(--r-lg);
   padding: 36px;
@@ -736,7 +769,7 @@ footer {
   bottom: -1px;
   height: 2px;
   width: 100%;
-  background: linear-gradient(90deg, #2997ff, #bf5af2 60%, #ff375f);
+  background: var(--acc);
   transform-origin: 0 50%;
   transform: scaleX(var(--p, 0));
 }
@@ -795,7 +828,7 @@ footer {
 
 /* Key phrases: underline draws in once the phrase is lit */
 .scrub-text .key {
-  background: linear-gradient(90deg, var(--acc), var(--purple)) no-repeat 0 100% / 0% 3px;
+  background: linear-gradient(var(--acc), var(--acc)) no-repeat 0 100% / 0% 3px;
   padding-bottom: 3px;
   transition: background-size 0.7s var(--ease);
 }
@@ -849,10 +882,7 @@ footer {
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.05em;
-  background: linear-gradient(160deg, var(--acc), var(--purple));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--acc);
 }
 
 .stack-card .card-tag { justify-self: start; }
@@ -912,7 +942,7 @@ footer {
   left: 20px;
   width: 2px;
   height: calc((100% - 20px) * var(--fill, 0));
-  background: linear-gradient(180deg, var(--acc), var(--purple));
+  background: var(--acc);
   border-radius: 2px;
   z-index: 1;
 }
@@ -934,7 +964,7 @@ footer {
 mark.hl {
   color: var(--t1);
   font-weight: 700;
-  background: linear-gradient(transparent 58%, rgba(41, 151, 255, 0.28) 58%) no-repeat 0 0 / 0% 100%;
+  background: linear-gradient(transparent 58%, var(--hl) 58%) no-repeat 0 0 / 0% 100%;
   transition: background-size 0.9s var(--ease) 0.15s;
   padding: 0 1px;
 }
@@ -1016,3 +1046,63 @@ mark.hl.on { background-size: 100% 100%; }
   .rotator { transition: none; }
   mark.hl { transition: none; background-size: 100% 100%; }
 }
+
+
+/* ════════════════════════════════════════════════════════════
+   Typography refresh: Geist + Geist Mono, calmer weights
+   ════════════════════════════════════════════════════════════ */
+body {
+  font-size: 16px;
+  line-height: 1.65;
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+}
+
+.hero h1 {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+
+.grad {
+  background: linear-gradient(100deg, var(--acc), var(--acc2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-title { font-weight: 650; letter-spacing: -0.035em; }
+.card-title, .company-name, .vg-info h3, .acc-text h4 { font-weight: 600; letter-spacing: -0.02em; }
+.nav-brand { font-weight: 650; }
+.btn-primary, .btn-secondary { font-weight: 550; letter-spacing: -0.005em; }
+.hero-rotator { font-weight: 500; }
+.rotator { font-weight: 600; }
+.scrub-text { font-weight: 500; letter-spacing: -0.015em; }
+.timeline-bullets li strong { font-weight: 550; color: var(--t1); }
+.card-desc, .timeline-bullets li, .hero-subtitle { color: var(--t2); }
+.hero-subtitle em { font-style: normal; color: var(--t1); }
+
+/* Mono: small uppercase labels, dates, tags, numbers */
+.eyebrow, .section-label, .card-tag, .job-date, .pill, .marquee-label,
+.badge-role, .hscroll-hint {
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.eyebrow, .section-label, .marquee-label { font-size: 0.74rem; letter-spacing: 0.1em; }
+.card-tag { font-size: 0.68rem; letter-spacing: 0.06em; }
+.pill { font-size: 0.72rem; letter-spacing: 0; }
+
+.metric-num, .stack-num {
+  font-family: var(--mono);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-num { font-size: 2.3rem; }
+mark.hl { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Light theme: white cards on an off-white page instead of grey on white */
+.card, .metric-card, .timeline-card, .skill-category, .acc-card, .contact-box { box-shadow: var(--shadow); }
