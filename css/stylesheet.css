@@ -723,3 +723,287 @@ footer {
   color: var(--acc-l);
   text-decoration: underline;
 }
+
+/* ════════════════════════════════════════════════════════════
+   Scroll effects (js/effects.js). All motion is disabled for
+   prefers-reduced-motion at the bottom of this block.
+   ════════════════════════════════════════════════════════════ */
+
+/* Reading progress under the nav */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, #2997ff, #bf5af2 60%, #ff375f);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+}
+
+.nav-links a.active { color: var(--acc); }
+
+/* Hero rotating phrase */
+.hero-rotator {
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  font-weight: 600;
+  color: var(--t2);
+  letter-spacing: -0.02em;
+  margin: -6px 0 22px;
+  min-height: 1.5em;
+}
+
+.rotator {
+  display: inline-block;
+  color: var(--t1);
+  border-bottom: 3px solid var(--acc);
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), filter 0.35s var(--ease);
+}
+
+.rotator.out {
+  opacity: 0;
+  transform: translateY(-0.5em);
+  filter: blur(4px);
+}
+
+.rotator.in {
+  opacity: 0;
+  transform: translateY(0.5em);
+  filter: blur(4px);
+  transition: none;
+}
+
+/* Philosophy quote: words light up while scrolling */
+.scrub-text {
+  font-size: clamp(1.1rem, 2.1vw, 1.45rem);
+  line-height: 1.6;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--t2);
+}
+
+.scrub-text .w {
+  color: var(--t3);
+  opacity: 0.55;
+  transition: color 0.25s, opacity 0.25s;
+}
+
+.scrub-text .w.lit {
+  color: var(--t1);
+  opacity: 1;
+}
+
+/* Selected Work: stacking deck */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 32px;
+  padding-bottom: 40px;
+}
+
+.stack-card {
+  position: sticky;
+  top: calc(96px + var(--i) * 14px);
+  min-height: 300px;
+  padding: 36px 40px;
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: 24px;
+  transform-origin: 50% 0;
+  transform: scale(calc(1 - var(--cover, 0) * 0.06));
+  box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, 0.12);
+  transition: border-color 0.25s var(--ease);
+}
+
+[data-theme="dark"] .stack-card { box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, 0.6); }
+
+.stack-card:hover { transform: scale(calc(1 - var(--cover, 0) * 0.06)); }
+
+.stack-card > * { grid-column: 2; }
+
+.stack-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--bg);
+  opacity: calc(var(--cover, 0) * 0.55);
+  pointer-events: none;
+}
+
+.stack-num {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  background: linear-gradient(160deg, var(--acc), var(--purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stack-card .card-tag { justify-self: start; }
+.stack-card .card-title { font-size: 1.5rem; }
+.stack-card .card-desc { font-size: 0.98rem; }
+
+/* Personal Projects: pinned horizontal scroll (desktop) */
+.hscroll-track {
+  display: flex;
+  gap: 20px;
+  margin-top: 28px;
+  padding: 4px max(24px, calc((100vw - 1140px) / 2 + 24px)) 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.hscroll-track::-webkit-scrollbar { display: none; }
+
+.hscroll-track > .card {
+  flex: 0 0 min(360px, 82vw);
+  scroll-snap-align: center;
+}
+
+.hscroll-hint {
+  display: none;
+  font-size: 0.85rem;
+  color: var(--t3);
+  margin-top: 8px;
+}
+
+.hscroll.pinned { padding: 0; }
+
+.hscroll.pinned .hscroll-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hscroll.pinned .hscroll-track {
+  overflow: visible;
+  scroll-snap-type: none;
+  will-change: transform;
+}
+
+.hscroll.pinned .hscroll-hint { display: block; }
+.hscroll.pinned .container { width: 100%; }
+
+/* Experience: timeline fills as you scroll */
+.timeline-fill {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  width: 2px;
+  height: calc((100% - 20px) * var(--fill, 0));
+  background: linear-gradient(180deg, var(--acc), var(--purple));
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.timeline-dot {
+  z-index: 2;
+  background: var(--surf3);
+  box-shadow: 0 0 0 2px var(--surf3);
+  transition: background 0.3s, box-shadow 0.3s, transform 0.3s var(--ease);
+}
+
+.timeline-dot.lit {
+  background: var(--acc);
+  box-shadow: 0 0 0 2px var(--acc), 0 0 0 7px var(--acc-bg);
+  transform: scale(1.15);
+}
+
+/* Highlighter sweep on numbers */
+mark.hl {
+  color: var(--t1);
+  font-weight: 700;
+  background: linear-gradient(transparent 58%, rgba(41, 151, 255, 0.28) 58%) no-repeat 0 0 / 0% 100%;
+  transition: background-size 0.9s var(--ease) 0.15s;
+  padding: 0 1px;
+}
+
+mark.hl.on { background-size: 100% 100%; }
+
+/* Skills: sliding rows */
+.marquees {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 32px;
+}
+
+.marquee-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t2);
+  margin-bottom: 10px;
+}
+
+.marquee-label i { color: var(--acc); margin-right: 4px; }
+
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 10px;
+  width: max-content;
+  animation: marquee var(--dur, 40s) linear infinite;
+}
+
+.marquee.reverse .marquee-track { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+.marquee .skill-pill {
+  white-space: nowrap;
+  font-size: 0.9rem;
+  padding: 8px 16px;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 768px) {
+  .stack-card {
+    grid-template-columns: 1fr;
+    padding: 26px;
+    min-height: 0;
+  }
+  .stack-card > * { grid-column: 1; }
+  .stack-num { grid-row: auto; font-size: 2.2rem; margin-bottom: 8px; }
+  .timeline-fill { left: 10px; }
+}
+
+/* Small or short screens: a card taller than the viewport can't stick */
+@media (max-width: 768px), (max-height: 640px) {
+  .stack-card { position: relative; top: 0; transform: none; box-shadow: none; }
+  .stack-card::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .stack-card { position: relative; top: 0; transform: none; }
+  .stack-card::after { display: none; }
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
+  .marquee-track [aria-hidden] { display: none; }
+  .scrub-text .w { color: inherit; opacity: 1; }
+  .rotator { transition: none; }
+  mark.hl { transition: none; background-size: 100% 100%; }
+}

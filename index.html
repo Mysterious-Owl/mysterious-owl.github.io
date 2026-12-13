@@ -51,6 +51,7 @@
       </ul>
       <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">🌙 Dark Mode</button>
     </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </nav>
 
   <!-- Hero Section -->
@@ -66,6 +67,7 @@
         Senior Data Scientist – AI<br>
         <span class="grad">Production GenAI &amp; LLMs</span>
       </h1>
+      <p class="hero-rotator">I build <span class="rotator" data-words="production LLM platforms|eval harnesses that gate deploys|fraud detection engines|OCR document pipelines|self-hosted open models|near-real-time data warehouses">production LLM platforms</span></p>
       <p class="hero-subtitle">
         5 years of experience across TransUnion and Bajaj Finserv Health. <em>"I've written the ETL and I've written the
           LLM prompts. I've built the API, the database, the dashboard, and the model that consumed all three. That
@@ -92,19 +94,19 @@
       <!-- Key Impact Metrics -->
       <div class="metrics-grid reveal">
         <div class="metric-card">
-          <div class="metric-num">35%</div>
+          <div class="metric-num" data-count="35" data-suffix="%">35%</div>
           <div class="metric-label">Consumer Dispute Volume Reduction</div>
         </div>
         <div class="metric-card">
-          <div class="metric-num">~90%</div>
+          <div class="metric-num" data-count="90" data-prefix="~" data-suffix="%">~90%</div>
           <div class="metric-label">Manual Handling Saved on Non-Actionable Cases</div>
         </div>
         <div class="metric-card">
-          <div class="metric-num">₹10M+</div>
+          <div class="metric-num" data-count="10" data-prefix="₹" data-suffix="M+">₹10M+</div>
           <div class="metric-label">Fraudulent Transactions Prevented</div>
         </div>
         <div class="metric-card">
-          <div class="metric-num">79%</div>
+          <div class="metric-num" data-count="79" data-suffix="%">79%</div>
           <div class="metric-label">Anomaly Model Accuracy (2.7% Geo Fraud Flagged)</div>
         </div>
       </div>
@@ -118,7 +120,7 @@
         <span class="eyebrow">Engineering Approach</span>
         <h3 style="font-size:1.3rem;font-weight:700;color:var(--t1);margin-bottom:12px;">Layer-Agnostic Problem Solving
         </h3>
-        <p style="font-size:1.02rem;color:var(--t2);line-height:1.75;font-style:italic;">
+        <p class="scrub-text">
           "The pattern I care about most: knowing when a problem actually needs a model, and when a well-placed rule, a
           better pipeline, or a conversation with the business team solves it faster and cheaper. Plenty of my best work
           involved talking someone out of the complicated version. When you've owned a problem end-to-end, you stop
@@ -134,9 +136,10 @@
       <span class="section-label">Selected Work</span>
       <h2 class="section-title">Production Systems &amp; Case Studies</h2>
 
-      <div class="cards-grid">
+      <div class="stack">
         <!-- Project 1 -->
-        <article class="card reveal">
+        <article class="card stack-card" style="--i:0">
+          <span class="stack-num">01</span>
           <span class="card-tag">GenAI &amp; RAG Platform</span>
           <h3 class="card-title">Consumer Dispute Resolution GenAI Platform</h3>
           <p class="card-desc">
@@ -156,7 +159,8 @@
         </article>
 
         <!-- Project 2 -->
-        <article class="card reveal">
+        <article class="card stack-card" style="--i:1">
+          <span class="stack-num">02</span>
           <span class="card-tag">OCR &amp; Document Understanding</span>
           <h3 class="card-title">Handwritten Prescription Document Pipeline</h3>
           <p class="card-desc">
@@ -175,7 +179,8 @@
         </article>
 
         <!-- Project 3 -->
-        <article class="card reveal">
+        <article class="card stack-card" style="--i:2">
+          <span class="stack-num">03</span>
           <span class="card-tag">Open Models &amp; RL</span>
           <h3 class="card-title">Self-Hosted Llama 3 &amp; Qwen GRPO Post-Training</h3>
           <p class="card-desc">
@@ -194,7 +199,8 @@
         </article>
 
         <!-- Project 4 -->
-        <article class="card reveal">
+        <article class="card stack-card" style="--i:3">
+          <span class="stack-num">04</span>
           <span class="card-tag">ML &amp; Risk Analytics</span>
           <h3 class="card-title">Syndicate Fraud &amp; Geolocation Risk Engine</h3>
           <p class="card-desc">
@@ -213,7 +219,8 @@
         </article>
 
         <!-- Project 5 -->
-        <article class="card reveal">
+        <article class="card stack-card" style="--i:4">
+          <span class="stack-num">05</span>
           <span class="card-tag">Data Engineering &amp; APIs</span>
           <h3 class="card-title">Near Real-Time Data Warehouse &amp; Blocklist API</h3>
           <p class="card-desc">
@@ -230,7 +237,8 @@
         </article>
 
         <!-- Project 6 -->
-        <article class="card reveal">
+        <article class="card stack-card" style="--i:5">
+          <span class="stack-num">06</span>
           <span class="card-tag">Enterprise Automation</span>
           <h3 class="card-title">Central Financial Reconciliation &amp; MIS Automation</h3>
           <p class="card-desc">
@@ -252,11 +260,14 @@
 
   
   <!-- Personal Projects -->
-  <section id="personal-projects" class="sec">
+  <section id="personal-projects" class="sec hscroll">
+    <div class="hscroll-pin">
     <div class="container">
       <span class="section-label">Personal Projects</span>
-      <h2 class="section-title">Open Source & Tools</h2>
-      <div class="cards-grid">
+      <h2 class="section-title">Open Source &amp; Tools</h2>
+      <p class="hscroll-hint">Keep scrolling <i class="fa fa-long-arrow-right"></i></p>
+    </div>
+      <div class="hscroll-track">
         <article class="card reveal">
           <span class="card-tag">Computer Vision</span>
           <h3 class="card-title">FaceGroup</h3>
@@ -343,6 +354,7 @@
       <h2 class="section-title">Work Experience (5 Years)</h2>
 
       <div class="timeline">
+        <div class="timeline-fill" aria-hidden="true"></div>
 
         <!-- Company 1: TransUnion -->
         <div class="timeline-item reveal">
@@ -415,67 +427,72 @@
       <span class="section-label">Technical Competencies</span>
       <h2 class="section-title">Skills &amp; Technology Stack</h2>
 
-      <div class="skills-grid reveal">
-        <div class="skill-category">
-          <h3><i class="fa fa-code" style="color:var(--acc);"></i> Languages &amp; Core Tools</h3>
-          <div class="skill-tags">
-            <span class="skill-pill">Python</span>
-            <span class="skill-pill">SQL</span>
-            <span class="skill-pill">PySpark</span>
-            <span class="skill-pill">Pandas</span>
-            <span class="skill-pill">NumPy</span>
-            <span class="skill-pill">JavaScript (Node.js)</span>
-            <span class="skill-pill">C++</span>
+      <div class="marquees">
+        <div class="marquee-row reveal">
+          <h3 class="marquee-label"><i class="fa fa-code"></i> Languages &amp; Core Tools</h3>
+          <div class="marquee">
+            <div class="marquee-track">
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">SQL</span>
+              <span class="skill-pill">PySpark</span>
+              <span class="skill-pill">Pandas</span>
+              <span class="skill-pill">NumPy</span>
+              <span class="skill-pill">JavaScript (Node.js)</span>
+              <span class="skill-pill">C++</span>
+            </div>
           </div>
         </div>
-
-        <div class="skill-category">
-          <h3><i class="fa fa-cogs" style="color:var(--acc);"></i> Generative AI &amp; LLMs</h3>
-          <div class="skill-tags">
-            <span class="skill-pill">RAG</span>
-            <span class="skill-pill">LangChain</span>
-            <span class="skill-pill">Huggingface</span>
-            <span class="skill-pill">Transformers</span>
-            <span class="skill-pill">LangGraph</span>
-            <span class="skill-pill">Agentic AI</span>
-            <span class="skill-pill">Llama 3</span>
-            <span class="skill-pill">Gemini</span>
-            <span class="skill-pill">Qwen</span>
-            <span class="skill-pill">vLLM</span>
-            <span class="skill-pill">Ollama</span>
-            <span class="skill-pill">Fine-Tuning (LoRA / PEFT)</span>
-            <span class="skill-pill">GRPO (RL)</span>
-            <span class="skill-pill">Guardrails</span>
+        <div class="marquee-row reveal">
+          <h3 class="marquee-label"><i class="fa fa-cogs"></i> Generative AI &amp; LLMs</h3>
+          <div class="marquee reverse">
+            <div class="marquee-track">
+              <span class="skill-pill">RAG</span>
+              <span class="skill-pill">LangChain</span>
+              <span class="skill-pill">Huggingface</span>
+              <span class="skill-pill">Transformers</span>
+              <span class="skill-pill">LangGraph</span>
+              <span class="skill-pill">Agentic AI</span>
+              <span class="skill-pill">Llama 3</span>
+              <span class="skill-pill">Gemini</span>
+              <span class="skill-pill">Qwen</span>
+              <span class="skill-pill">vLLM</span>
+              <span class="skill-pill">Ollama</span>
+              <span class="skill-pill">Fine-Tuning (LoRA / PEFT)</span>
+              <span class="skill-pill">GRPO (RL)</span>
+              <span class="skill-pill">Guardrails</span>
+            </div>
           </div>
         </div>
-
-        <div class="skill-category">
-          <h3><i class="fa fa-bar-chart" style="color:var(--acc);"></i> ML, Vision &amp; Data Science</h3>
-          <div class="skill-tags">
-            <span class="skill-pill">Vision OCR</span>
-            <span class="skill-pill">LLM Slot-Filling</span>
-            <span class="skill-pill">Scikit-Learn</span>
-            <span class="skill-pill">PyTorch</span>
-            <span class="skill-pill">TensorFlow</span>
-            <span class="skill-pill">DBSCAN</span>
-            <span class="skill-pill">XGBoost</span>
-            <span class="skill-pill">FAISS</span>
-            <span class="skill-pill">Chroma</span>
+        <div class="marquee-row reveal">
+          <h3 class="marquee-label"><i class="fa fa-bar-chart"></i> ML, Vision &amp; Data Science</h3>
+          <div class="marquee">
+            <div class="marquee-track">
+              <span class="skill-pill">Vision OCR</span>
+              <span class="skill-pill">LLM Slot-Filling</span>
+              <span class="skill-pill">Scikit-Learn</span>
+              <span class="skill-pill">PyTorch</span>
+              <span class="skill-pill">TensorFlow</span>
+              <span class="skill-pill">DBSCAN</span>
+              <span class="skill-pill">XGBoost</span>
+              <span class="skill-pill">FAISS</span>
+              <span class="skill-pill">Chroma</span>
+            </div>
           </div>
         </div>
-
-        <div class="skill-category">
-          <h3><i class="fa fa-database" style="color:var(--acc);"></i> Data Engineering &amp; Cloud</h3>
-          <div class="skill-tags">
-            <span class="skill-pill">GCP (Vertex AI, BigQuery)</span>
-            <span class="skill-pill">Azure</span>
-            <span class="skill-pill">Databricks</span>
-            <span class="skill-pill">MySQL</span>
-            <span class="skill-pill">Flask</span>
-            <span class="skill-pill">FastAPI</span>
-            <span class="skill-pill">Docker</span>
-            <span class="skill-pill">Kubernetes</span>
-            <span class="skill-pill">Power BI</span>
+        <div class="marquee-row reveal">
+          <h3 class="marquee-label"><i class="fa fa-database"></i> Data Engineering &amp; Cloud</h3>
+          <div class="marquee reverse">
+            <div class="marquee-track">
+              <span class="skill-pill">GCP (Vertex AI, BigQuery)</span>
+              <span class="skill-pill">Azure</span>
+              <span class="skill-pill">Databricks</span>
+              <span class="skill-pill">MySQL</span>
+              <span class="skill-pill">Flask</span>
+              <span class="skill-pill">FastAPI</span>
+              <span class="skill-pill">Docker</span>
+              <span class="skill-pill">Kubernetes</span>
+              <span class="skill-pill">Power BI</span>
+            </div>
           </div>
         </div>
       </div>
@@ -673,6 +690,7 @@
 
   <!-- Interactivity Script -->
   <script src="/js/script.js"></script>
+  <script src="/js/effects.js"></script>
   <!-- Firebase Analytics -->
   <script type="module" src="/js/firebase.js"></script>
 </body>
