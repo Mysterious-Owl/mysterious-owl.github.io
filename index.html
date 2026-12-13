@@ -26,7 +26,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
   <link rel="stylesheet" href="/css/stylesheet.css">
-  <script>/*PREVIEW-PALETTE*/try{var q=new URLSearchParams(location.search).get("palette");if(q)document.documentElement.setAttribute("data-palette",q)}catch(e){}</script>
   <script>try{var t=localStorage.getItem("portfolio-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 
@@ -692,36 +691,6 @@
   </footer>
 
   <!-- Interactivity Script -->
-  <!-- PREVIEW-PICKER: palette switcher for local comparison only; remove before deploying -->
-  <div id="pv-picker" style="position:fixed;right:16px;bottom:16px;z-index:999;display:flex;flex-wrap:wrap;gap:6px;max-width:330px;padding:10px;border-radius:14px;background:var(--surf);border:1px solid var(--border);box-shadow:var(--shadow);font:500 12px var(--mono);">
-    <div style="width:100%;color:var(--t2);margin-bottom:2px;">Palette (preview only)</div>
-  </div>
-  <script>
-  (function () {
-    var names = ["sage","navy","wine","clay","graphite","petrol","emerald","moss","brick","espresso","mustard","coral","lime","aubergine"];
-    var box = document.getElementById("pv-picker"), html = document.documentElement;
-    function current() { return html.getAttribute("data-palette") || "sage"; }
-    names.forEach(function (n) {
-      var b = document.createElement("button");
-      b.textContent = n;
-      b.style.cssText = "cursor:pointer;padding:4px 9px;border-radius:999px;border:1px solid var(--border);background:var(--surf2);color:var(--t1);font:inherit;";
-      b.onclick = function () {
-        if (n === "sage") html.removeAttribute("data-palette"); else html.setAttribute("data-palette", n);
-        history.replaceState(null, "", n === "sage" ? location.pathname : "?palette=" + n);
-        paint();
-      };
-      box.appendChild(b);
-    });
-    function paint() {
-      Array.prototype.forEach.call(box.querySelectorAll("button"), function (b) {
-        var on = b.textContent === current();
-        b.style.background = on ? "var(--acc)" : "var(--surf2)";
-        b.style.color = on ? "var(--on-acc)" : "var(--t1)";
-      });
-    }
-    paint();
-  })();
-  </script>
   <script src="/js/script.js"></script>
   <script src="/js/effects.js"></script>
   <!-- Firebase Analytics -->
