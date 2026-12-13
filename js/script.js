@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initScrollReveal();
   initYear();
+  initNav();
 });
 
 // ── Safe localStorage (can throw in some private-browsing modes) ──
@@ -39,7 +40,10 @@ function applyTheme(theme) {
 
   const themeBtn = document.getElementById('theme-toggle');
   if (themeBtn) {
-    themeBtn.textContent = theme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+    // Icon + label; the label is hidden on small screens
+    themeBtn.innerHTML = theme === 'dark'
+      ? '<span class="tb-ico">☀️</span><span class="tb-txt"> Light Mode</span>'
+      : '<span class="tb-ico">🌙</span><span class="tb-txt"> Dark Mode</span>';
   }
 }
 
@@ -58,6 +62,22 @@ function initScrollReveal() {
   });
 
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+// ── Mobile menu ──
+function initNav() {
+  const nav = document.querySelector('nav');
+  const btn = document.querySelector('.nav-toggle');
+  if (!nav || !btn) return;
+  const set = open => {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  btn.addEventListener('click', () => set(!nav.classList.contains('open')));
+  nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) set(false); });
 }
 
 // ── Dynamic Copyright Year ──

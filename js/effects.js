@@ -195,6 +195,76 @@
     track.style.setProperty('--dur', Math.round(track.scrollWidth / 60) + 's');
   });
 
+  // ── Flow diagrams and metric charts animate in when visible ──
+  const anim = $$('.flow, .mchart');
+  if (reduce) anim.forEach(el => el.classList.add('on'));
+  else {
+    const aio = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('on'); aio.unobserve(e.target); }
+    }), { threshold: 0.4 });
+    anim.forEach(el => aio.observe(el));
+  }
+
+  // ── Hero dot grid: dots near the cursor grow and take the accent colour ──
+  const canvas = $('.hero-dots');
+  if (canvas) {
+    const hero = canvas.parentElement, ctx = canvas.getContext('2d');
+    const GAP = 26, R = 150;
+    let w = 0, h = 0, dpr = 1, mx = -9999, my = -9999, base = '', acc = '';
+    const colors = () => {
+      const cs = getComputedStyle(document.documentElement);
+      base = cs.getPropertyValue('--t3').trim();
+      acc = cs.getPropertyValue('--acc-rgb').trim();
+    };
+    const size = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = hero.clientWidth; h = hero.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (let y = GAP / 2; y < h; y += GAP) {
+        for (let x = GAP / 2; x < w; x += GAP) {
+          const d = Math.hypot(x - mx, y - my);
+          const k = d < R ? 1 - d / R : 0;
+          ctx.beginPath();
+          ctx.arc(x, y, 1 + k * 1.6, 0, Math.PI * 2);
+          if (k > 0) ctx.fillStyle = `rgba(${acc}, ${0.25 + k * 0.6})`;
+          else { ctx.fillStyle = base; ctx.globalAlpha = 0.35; }
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+      }
+    };
+    let pending = false;
+    const redraw = () => { if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; draw(); }); } };
+    colors(); size(); draw();
+    window.addEventListener('resize', () => { size(); redraw(); });
+    new MutationObserver(() => { colors(); redraw(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    if (!reduce && window.matchMedia('(pointer: fine)').matches) {
+      hero.addEventListener('pointermove', e => {
+        const r = canvas.getBoundingClientRect();
+        mx = e.clientX - r.left; my = e.clientY - r.top; redraw();
+      });
+      hero.addEventListener('pointerleave', () => { mx = my = -9999; redraw(); });
+    }
+  }
+
+  // ── Cursor spotlight on cards ──
+  if (!reduce && window.matchMedia('(pointer: fine)').matches) {
+    const SPOT = '.card, .metric-card, .timeline-card, .acc-card, .contact-box';
+    $$(SPOT).forEach(el => el.classList.add('spot'));
+    document.addEventListener('pointermove', e => {
+      const el = e.target.closest && e.target.closest(SPOT);
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  }
+
   layout();
   frame();
   window.addEventListener('load', () => { layout(); frame(); });
