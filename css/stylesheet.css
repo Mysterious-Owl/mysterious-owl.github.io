@@ -862,13 +862,6 @@ footer {
   scroll-snap-align: center;
 }
 
-.hscroll-hint {
-  display: none;
-  font-size: 0.85rem;
-  color: var(--t3);
-  margin-top: 8px;
-}
-
 .hscroll.pinned { padding: 0; }
 
 .hscroll.pinned .hscroll-pin {
@@ -887,7 +880,6 @@ footer {
   will-change: transform;
 }
 
-.hscroll.pinned .hscroll-hint { display: block; }
 .hscroll.pinned .container { width: 100%; }
 
 /* Experience: timeline fills as you scroll */
@@ -1039,7 +1031,7 @@ body {
 
 /* Mono: small uppercase labels, dates, tags, numbers */
 .eyebrow, .section-label, .card-tag, .job-date, .pill, .marquee-label,
-.badge-role, .hscroll-hint {
+.badge-role {
   font-family: var(--mono);
   font-weight: 500;
   letter-spacing: 0.02em;

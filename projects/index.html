@@ -44,8 +44,12 @@
     .proj-group h3 {
       font-size: 1.35rem;
       font-weight: 700;
+    }
+    .proj-group > h3 {
+      font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+      font-weight: 650;
+      letter-spacing: -0.03em;
       color: var(--t1);
-      letter-spacing: -0.02em;
     }
     .proj-group > p {
       color: var(--t2);
@@ -94,7 +98,6 @@
 
   <header class="hero" style="padding-bottom:16px;">
     <div class="container">
-      <span class="eyebrow">Personal Projects</span>
       <h1>Things I've <span class="grad">built</span></h1>
       <p class="hero-subtitle">
         Side projects outside my day job. Most of them are local-first tools I built for problems of my own:
@@ -115,8 +118,7 @@
 
       <!-- AI & Data -->
       <section id="ai-data" class="proj-group">
-        <span class="section-label">AI &amp; Data</span>
-        <h3>Agents, computer vision and analysis</h3>
+        <h3>AI, Agents &amp; Computer Vision</h3>
         <div class="cards-grid">
 
           <article class="card reveal">
@@ -208,8 +210,7 @@
 
       <!-- Personal Finance -->
       <section id="finance" class="proj-group">
-        <span class="section-label">Personal Finance</span>
-        <h3>Making sense of my own money</h3>
+        <h3>Personal Finance Tools</h3>
         <div class="cards-grid">
 
           <article class="card reveal">
@@ -263,8 +264,7 @@
 
       <!-- Desktop & Mobile -->
       <section id="tools" class="proj-group">
-        <span class="section-label">Desktop &amp; Mobile</span>
-        <h3>Utilities for my laptop and phone</h3>
+        <h3>Desktop &amp; Mobile Utilities</h3>
         <div class="cards-grid">
 
           <article class="card reveal">
@@ -347,8 +347,7 @@
 
       <!-- Browser Extensions -->
       <section id="extensions" class="proj-group">
-        <span class="section-label">Browser Extensions</span>
-        <h3>Chrome and Edge extensions</h3>
+        <h3>Chrome &amp; Edge Extensions</h3>
         <div class="cards-grid">
 
           <article class="card reveal">
