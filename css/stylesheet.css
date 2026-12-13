@@ -677,8 +677,12 @@ footer {
 
 .footer-links {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 10px 20px;
 }
+
+/* never let a stray element widen the page on phones */
+html, body { overflow-x: clip; }
 
 .footer-links a {
   color: var(--t2);
@@ -892,6 +896,7 @@ footer {
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -905,6 +910,12 @@ footer {
 }
 
 .hscroll.pinned .container { width: 100%; }
+
+/* keep the pinned heading clear of the sticky nav */
+.hscroll.pinned .hscroll-pin { padding-top: 64px; box-sizing: border-box; }
+@media (max-width: 768px) {
+  .hscroll.pinned .hscroll-track { margin-top: 16px; }
+}
 
 /* Experience: timeline fills as you scroll */
 .timeline-fill {

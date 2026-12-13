@@ -121,19 +121,23 @@
     }
   });
 
-  // ── Personal projects: vertical scroll moves cards sideways (desktop) ──
+  // ── Personal projects: vertical scroll moves cards sideways (desktop + mobile) ──
   const hs = $('.hscroll');
   if (hs) {
     const track = $('.hscroll-track', hs);
-    const desktop = window.matchMedia('(min-width: 900px)');
+    const tall = window.matchMedia('(min-height: 560px)');
+    const pinEl = $('.hscroll-pin', hs);
     let distance = 0;
     layoutFns.push(() => {
-      const pin = !reduce && desktop.matches;
+      const pin = !reduce && tall.matches;
       hs.classList.toggle('pinned', pin);
       track.style.transform = '';
       if (!pin) { hs.style.height = ''; distance = 0; return; }
-      distance = Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
-      hs.style.height = (innerHeight + distance) + 'px';
+      const last = track.lastElementChild;
+      const padR = parseFloat(getComputedStyle(track).paddingRight) || 0;
+      distance = Math.max(0, last.getBoundingClientRect().right - track.getBoundingClientRect().left + padR - document.documentElement.clientWidth);
+      // pin height uses svh, so mobile address-bar show/hide doesn't change it
+      hs.style.height = (pinEl.offsetHeight + distance) + 'px';
     });
     onScroll.push(() => {
       if (!distance) return;
