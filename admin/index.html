@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Tanishq Gupta</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="/css/stylesheet.css">
+  <style>
+    .proj-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .proj-jump a {
+      font-size: 0.85rem;
+      padding: 6px 14px;
+    }
+    .proj-group {
+      padding-top: 24px;
+      scroll-margin-top: 80px;
+    }
+    .proj-group + .proj-group {
+      margin-top: 48px;
+    }
+    .proj-group h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .proj-group > h3 {
+      font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      color: var(--t1);
+    }
+    .proj-group > p {
+      color: var(--t2);
+      margin-top: 6px;
+      max-width: 680px;
+    }
+    .proj-group .cards-grid {
+      margin-top: 20px;
+    }
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    @media (max-width: 400px) {
+      .proj-group .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .link-list {
+      list-style: none;
+      margin: 16px 0 0;
+      padding: 0;
+    }
+    .link-list a {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 24px;
+      padding: 12px 4px;
+      border-bottom: 1px solid var(--border, rgba(128, 128, 128, 0.25));
+      color: var(--t1);
+      text-decoration: none;
+    }
+    .link-list a:hover span { text-decoration: underline; }
+    .link-list code {
+      color: var(--t2);
+      font-size: 0.85rem;
+      overflow-wrap: anywhere;
+    }
+  </style>
+  <script>try{var t=localStorage.getItem("portfolio-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+
+<body>
+  <div class="ambient"></div>
+  <div class="stripe"></div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="/" class="nav-brand">
+        Tanishq Gupta
+        <span class="badge-role">Sr Data Scientist – AI</span>
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/#about-philosophy">About</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/visual_guide/index.html">Visual Guides</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">🌙 Dark Mode</button>
+    </div>
+  </nav>
+
+  <header class="hero" style="padding-bottom:16px;">
+    <div class="container">
+      <h1>All <span class="grad">pages</span></h1>
+      <p class="hero-subtitle">Every page and project site under mysterious-owl.github.io, 28 in total.</p>
+    </div>
+  </header>
+
+  <main class="sec" style="padding-top:24px;">
+    <div class="container">
+
+      <section id="sites" class="proj-group">
+        <h3>Live apps &amp; sites</h3>
+        <ul class="link-list">
+          <li><a href="https://mysterious-owl.github.io/qs/" target="_blank" rel="noopener"><span>Interview Prep</span><code>/qs/</code></a></li>
+          <li><a href="https://mysterious-owl.github.io/train_analysis/web/" target="_blank" rel="noopener"><span>Train Chart Planner</span><code>/train_analysis/web/</code></a></li>
+          <li><a href="https://mysterious-owl.github.io/college-data/" target="_blank" rel="noopener"><span>Understanding Our Learners</span><code>/college-data/</code></a></li>
+          <li><a href="https://mysterious-owl.github.io/Calculator-/" target="_blank" rel="noopener"><span>Calculator (fork)</span><code>/Calculator-/</code></a></li>
+        </ul>
+      </section>
+
+      <section id="pages" class="proj-group">
+        <h3>Main website</h3>
+        <ul class="link-list">
+          <li><a href="/"><span>Home</span><code>/</code></a></li>
+          <li><a href="/projects/"><span>Projects</span><code>/projects/</code></a></li>
+          <li><a href="/apps/"><span>Apps &amp; Extensions</span><code>/apps/</code></a></li>
+          <li><a href="/visual_guide/index.html"><span>Visual Guides</span><code>/visual_guide/index.html</code></a></li>
+          <li><a href="/archived_projects.html"><span>Archived Projects</span><code>/archived_projects.html</code></a></li>
+          <li><a href="/admin/"><span>Admin (this page)</span><code>/admin/</code></a></li>
+        </ul>
+      </section>
+
+      <section id="guides" class="proj-group">
+        <h3>Visual guides</h3>
+        <ul class="link-list">
+          <li><a href="/visual_guide/agentic_systems_teardown.html"><span>Agentic Systems Teardown</span><code>/visual_guide/agentic_systems_teardown.html</code></a></li>
+          <li><a href="/visual_guide/agents_workflows.html"><span>Workflows &amp; Agents</span><code>/visual_guide/agents_workflows.html</code></a></li>
+          <li><a href="/visual_guide/combined_finetuning.html"><span>Fine-Tuning LLMs</span><code>/visual_guide/combined_finetuning.html</code></a></li>
+          <li><a href="/visual_guide/gpu_llm.html"><span>GPUs, Memory &amp; LLM OOM</span><code>/visual_guide/gpu_llm.html</code></a></li>
+          <li><a href="/visual_guide/hf_stack.html"><span>HuggingFace Training Stack</span><code>/visual_guide/hf_stack.html</code></a></li>
+          <li><a href="/visual_guide/ml_foundations_part1.html"><span>Foundations of Machine Learning</span><code>/visual_guide/ml_foundations_part1.html</code></a></li>
+          <li><a href="/visual_guide/slm-125m-learn.html"><span>How slm-125m Was Built</span><code>/visual_guide/slm-125m-learn.html</code></a></li>
+        </ul>
+      </section>
+
+      <section id="readmes" class="proj-group">
+        <h3>Project info pages (from READMEs)</h3>
+        <ul class="link-list">
+          <li><a href="https://mysterious-owl.github.io/calculator/" target="_blank" rel="noopener"><span>Calculator (hardware)</span><code>/calculator/</code></a></li>
+          <li><a href="https://mysterious-owl.github.io/color-identification/" target="_blank" rel="noopener"><span>Color Identification</span><code>/color-identification/</code></a></li>
+          <li><a href="https://mysterious-owl.github.io/Geocode-API/" target="_blank" rel="noopener"><span>Geocode API</span><code>/Geocode-API/</code></a></li>
+          <li><a href="https://mysterious-owl.github.io/moodle/" target="_blank" rel="noopener"><span>Moodle Bot</span><code>/moodle/</code></a></li>
+          <li><a href="https://mysterious-owl.github.io/node-mcu/" target="_blank" rel="noopener"><span>NodeMCU</span><code>/node-mcu/</code></a></li>
+          <li><a href="https://mysterious-owl.github.io/robot-game/" target="_blank" rel="noopener"><span>Robot Game</span><code>/robot-game/</code></a></li>
+          <li><a href="https://mysterious-owl.github.io/selfaid/" target="_blank" rel="noopener"><span>SelfAid</span><code>/selfaid/</code></a></li>
+          <li><a href="https://mysterious-owl.github.io/Snake-game-using-C/" target="_blank" rel="noopener"><span>Snake Game (C++)</span><code>/Snake-game-using-C/</code></a></li>
+          <li><a href="https://mysterious-owl.github.io/train_analysis/" target="_blank" rel="noopener"><span>Train Chart Planner README</span><code>/train_analysis/</code></a></li>
+          <li><a href="https://mysterious-owl.github.io/twitter-bot/" target="_blank" rel="noopener"><span>Twitter Bot</span><code>/twitter-bot/</code></a></li>
+          <li><a href="https://mysterious-owl.github.io/wordcloud/" target="_blank" rel="noopener"><span>Wordcloud</span><code>/wordcloud/</code></a></li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Tanishq Gupta. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="https://github.com/Mysterious-Owl" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/tanishq25gupta/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://topmate.io/tanishq25gupta" target="_blank" rel="noopener">Topmate</a>
+        <a href="/">Home</a>
+        <a href="/visual_guide/index.html">Visual Guides</a>
+        <a href="/#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+  <!-- Firebase Analytics -->
+  <script type="module" src="/js/firebase.js"></script>
+</body>
+
+</html>

@@ -16,7 +16,7 @@
     <tech>ATmega328p, C++, Flask, HTML, JS</tech>
     <desp>Designed hardware which need to be installed in vehicle along with server which will process all the request of hardware and of user who want to track</desp>
     <links>
-      <external-link>https://mysterious-owl.github.io/vehicle-tracking-system</external-link>
+      <external-link>https://github.com/Mysterious-Owl/vehicle-tracking-system</external-link>
     </links>
   </project>
 
