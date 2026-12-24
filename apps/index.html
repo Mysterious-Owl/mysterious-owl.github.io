@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apps - Tanishq Gupta</title>
+  <meta name="description"
+    content="Android apps and browser extensions by Tanishq Gupta, with source code on GitHub.">
+  <meta property="og:title" content="Apps - Tanishq Gupta">
+  <meta property="og:description"
+    content="Android apps and browser extensions, with source code on GitHub.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mysterious-owl.github.io/apps/">
+  <link rel="canonical" href="https://mysterious-owl.github.io/apps/">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="/css/stylesheet.css">
+  <style>
+    .proj-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .proj-jump a {
+      font-size: 0.85rem;
+      padding: 6px 14px;
+    }
+    .proj-group {
+      padding-top: 24px;
+      scroll-margin-top: 80px;
+    }
+    .proj-group + .proj-group {
+      margin-top: 48px;
+    }
+    .proj-group h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .proj-group > h3 {
+      font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      color: var(--t1);
+    }
+    .proj-group > p {
+      color: var(--t2);
+      margin-top: 6px;
+      max-width: 680px;
+    }
+    .proj-group .cards-grid {
+      margin-top: 20px;
+    }
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    @media (max-width: 400px) {
+      .proj-group .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <script>try{var t=localStorage.getItem("portfolio-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+
+<body>
+  <div class="ambient"></div>
+  <div class="stripe"></div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="/" class="nav-brand">
+        Tanishq Gupta
+        <span class="badge-role">Sr Data Scientist – AI</span>
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/#about-philosophy">About</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/visual_guide/index.html">Visual Guides</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">🌙 Dark Mode</button>
+    </div>
+  </nav>
+
+  <header class="hero" style="padding-bottom:16px;">
+    <div class="container">
+      <h1>Apps &amp; <span class="grad">extensions</span></h1>
+      <p class="hero-subtitle">
+        Android apps and browser extensions I built for my own phone, TV and browser. The source code for all of
+        them is on GitHub.
+      </p>
+      <div class="proj-jump">
+        <a href="#android" class="btn-secondary">Android Apps</a>
+        <a href="#extensions" class="btn-secondary">Browser Extensions</a>
+        <a href="/projects/" class="btn-secondary">All Projects</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="sec" style="padding-top:24px;">
+    <div class="container">
+
+      <section id="android" class="proj-group">
+        <h3>Android Apps</h3>
+        <div class="cards-grid">
+
+          <article class="card reveal">
+            <span class="card-tag">Android</span>
+            <h3 class="card-title">Relay Clock</h3>
+            <p class="card-desc">Alarm clock where a whole series of rings, such as 5 to 8 AM every 10&ndash;15 minutes, is managed as one
+              alarm, with fixed or random gaps. Also has timers, a stopwatch, a world clock and five widgets. No ads, no
+              accounts, no internet permission, and nothing running in the background.</p>
+            <div class="tech-pills">
+              <span class="pill">Kotlin</span>
+              <span class="pill">Jetpack Compose</span>
+              <span class="pill">Android</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/Mysterious-Owl/relay-clock" target="_blank" rel="noopener" class="guide-link"><i class="fa fa-github"></i> GitHub</a>
+              <a href="https://github.com/Mysterious-Owl/relay-clock/releases/latest" target="_blank" rel="noopener" class="guide-link"><i class="fa fa-download"></i> Download APK</a>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-tag">Android</span>
+            <h3 class="card-title">Glint</h3>
+            <p class="card-desc">Always-on display for the Galaxy S25 that shows notifications as small coloured icons per app and per
+              person, like the old notification LED. Needs no Accessibility service, so banking apps keep working.</p>
+            <div class="tech-pills">
+              <span class="pill">Kotlin</span>
+              <span class="pill">Android</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/Mysterious-Owl/Glint" target="_blank" rel="noopener" class="guide-link"><i class="fa fa-github"></i> GitHub</a>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-tag">Android TV</span>
+            <h3 class="card-title">Orbit</h3>
+            <p class="card-desc">Ad-free home screen that makes a 1 GB Xiaomi TV usable again. Comes with a light ad-blocking browser, a
+              file manager, and a phone or laptop remote that shows the TV's screen and controls every app.</p>
+            <div class="tech-pills">
+              <span class="pill">Kotlin</span>
+              <span class="pill">Android TV</span>
+              <span class="pill">ADB</span>
+              <span class="pill">PowerShell</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/Mysterious-Owl/orbit-tv" target="_blank" rel="noopener" class="guide-link"><i class="fa fa-github"></i> GitHub</a>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-tag">Android + Web</span>
+            <h3 class="card-title">my-life-helpers</h3>
+            <p class="card-desc">Lightweight vanilla JS web apps backed by Firebase: a tracker for credit card bills and personal debts, and
+              a one-tap calendar log for habits like water, medicine and gym that also works offline. An Android app adds
+              widgets and bill alarms.</p>
+            <div class="tech-pills">
+              <span class="pill">JavaScript</span>
+              <span class="pill">Kotlin</span>
+              <span class="pill">Firebase</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/Mysterious-Owl/my-life-helpers" target="_blank" rel="noopener" class="guide-link"><i class="fa fa-github"></i> GitHub</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="extensions" class="proj-group">
+        <h3>Browser Extensions</h3>
+        <div class="cards-grid">
+
+          <article class="card reveal">
+            <span class="card-tag">Chrome Web Store</span>
+            <h3 class="card-title">Video Speed Control</h3>
+            <p class="card-desc">Control the playback speed of any video on any website with the backtick key. Works with embedded
+              players, iframes and shadow DOM. Originally published as YouTube Speed Controls.</p>
+            <div class="tech-pills">
+              <span class="pill">JavaScript</span>
+              <span class="pill">Chrome Extension</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/Mysterious-Owl/video-speed-control" target="_blank" rel="noopener" class="guide-link"><i class="fa fa-github"></i> GitHub</a>
+              <a href="https://chrome.google.com/webstore/detail/youtube-speed-controls/naalfmaaomhjpbndelnlijacdniggpjn" target="_blank" rel="noopener" class="guide-link"><i class="fa fa-chrome"></i> Web Store</a>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-tag">Extension</span>
+            <h3 class="card-title">DarkMode</h3>
+            <p class="card-desc">Dark mode for any website in Chrome and Edge, including the built-in PDF viewer. Two modes: smart invert
+              that keeps images natural, and a classic overlay.</p>
+            <div class="tech-pills">
+              <span class="pill">JavaScript</span>
+              <span class="pill">Chrome Extension</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/Mysterious-Owl/DarkMode" target="_blank" rel="noopener" class="guide-link"><i class="fa fa-github"></i> GitHub</a>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-tag">Extension</span>
+            <h3 class="card-title">Advanced Regex Search</h3>
+            <p class="card-desc">Regex find-in-page with up to 8 searches at once, each in its own colour. Uses the CSS Custom Highlight
+              API, so the page's DOM is never modified.</p>
+            <div class="tech-pills">
+              <span class="pill">JavaScript</span>
+              <span class="pill">Regex</span>
+              <span class="pill">Chrome Extension</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/Mysterious-Owl/advanced-regex-search" target="_blank" rel="noopener" class="guide-link"><i class="fa fa-github"></i> GitHub</a>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-tag">Extension</span>
+            <h3 class="card-title">Privacy Filter</h3>
+            <p class="card-desc">Blurs Gmail, WhatsApp Web or anything you pick on any site, so people nearby or on a screen share can't
+              read it. Hover to reveal, or blur the whole page with a shortcut.</p>
+            <div class="tech-pills">
+              <span class="pill">JavaScript</span>
+              <span class="pill">Manifest V3</span>
+              <span class="pill">Chrome &amp; Firefox</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/Mysterious-Owl/privacy-filter" target="_blank" rel="noopener" class="guide-link"><i class="fa fa-github"></i> GitHub</a>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-tag">Extension</span>
+            <h3 class="card-title">LinkedIn Network Tools</h3>
+            <p class="card-desc">Tidies up who you follow on LinkedIn: tags people you aren't connected with and unfollows the ones you
+              pick. Also shows follower counts on suggestion cards, and experience and education when you hover over a
+              profile link.</p>
+            <div class="tech-pills">
+              <span class="pill">JavaScript</span>
+              <span class="pill">Manifest V3</span>
+              <span class="pill">Chrome Extension</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/Mysterious-Owl/linkedin-network-tools" target="_blank" rel="noopener" class="guide-link"><i class="fa fa-github"></i> GitHub</a>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-tag">Extension</span>
+            <h3 class="card-title">Get URLs</h3>
+            <p class="card-desc">Exports the titles and URLs of your open tabs, by window or whole profile, to text, Markdown, CSV, JSON
+              or an HTML bookmarks file.</p>
+            <div class="tech-pills">
+              <span class="pill">JavaScript</span>
+              <span class="pill">Manifest V3</span>
+              <span class="pill">Chrome Extension</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/Mysterious-Owl/get-urls" target="_blank" rel="noopener" class="guide-link"><i class="fa fa-github"></i> GitHub</a>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-tag">Extension</span>
+            <h3 class="card-title">TabOpen</h3>
+            <p class="card-desc">Opens a list of links or search terms in new tabs in one click.</p>
+            <div class="tech-pills">
+              <span class="pill">JavaScript</span>
+              <span class="pill">Chrome Extension</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/Mysterious-Owl/TabOpen" target="_blank" rel="noopener" class="guide-link"><i class="fa fa-github"></i> GitHub</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Tanishq Gupta. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="https://github.com/Mysterious-Owl" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/tanishq25gupta/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://topmate.io/tanishq25gupta" target="_blank" rel="noopener">Topmate</a>
+        <a href="/">Home</a>
+        <a href="/visual_guide/index.html">Visual Guides</a>
+        <a href="/#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+  <!-- Firebase Analytics -->
+  <script type="module" src="/js/firebase.js"></script>
+</body>
+
+</html>
